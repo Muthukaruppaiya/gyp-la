@@ -1,0 +1,42 @@
+details {
+  border-bottom: 1px solid var(--line);
+  padding: 24px 0;
+  max-width: 840px;
+}
+
+details:first-of-type {
+  border-top: 1px solid var(--line);
+}
+
+summary {
+  cursor: pointer;
+  font: 600 21px var(--f);
+  letter-spacing: -0.02em;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+summary::after {
+  content: '+';
+  color: var(--gold);
+  font-size: 28px;
+  line-height: 1;
+  font-weight: 400;
+  transition: transform 0.3s;
+}
+
+details[open] summary::after {
+  transform: rotate(45deg);
+}
+
+details p {
+  color: var(--mut);
+  margin-top: 12px;
+  max-width: 620px;
+}

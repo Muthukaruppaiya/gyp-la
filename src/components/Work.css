@@ -1,0 +1,111 @@
+.rows {
+  border-top: 1px solid var(--line);
+}
+
+.row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 70px 1.3fr 1.6fr 150px 36px;
+  gap: 20px;
+  align-items: center;
+  padding: 30px 12px;
+  border-bottom: 1px solid var(--line);
+  transition:
+    padding 0.4s,
+    background 0.3s;
+}
+
+.row::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(500px circle at var(--mx, 50%) 50%, var(--glow), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+
+a.row:hover {
+  padding-left: 28px;
+  padding-right: 28px;
+  background: color-mix(in srgb, var(--gold) 5%, transparent);
+}
+
+a.row:hover::before {
+  opacity: 1;
+}
+
+.row > * {
+  position: relative;
+}
+
+.row .n {
+  font: 400 22px var(--serif);
+  color: var(--gold);
+}
+
+.row h3 {
+  font: 400 clamp(28px, 3.6vw, 46px) var(--serif);
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  transition: transform 0.4s;
+}
+
+a.row:hover h3 {
+  transform: translateX(8px);
+}
+
+.row p {
+  color: var(--mut);
+  font-size: 15.5px;
+}
+
+.row .tg {
+  font-size: 13.5px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  padding: 3px 13px;
+  justify-self: start;
+  color: var(--mut);
+  white-space: nowrap;
+}
+
+.row .ar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+  transition: 0.3s;
+  font-size: 16px;
+}
+
+a.row:hover .ar {
+  background: var(--grad);
+  color: #14110a;
+  border-color: transparent;
+  transform: rotate(45deg);
+}
+
+.row.off .ar {
+  opacity: 0.35;
+}
+
+@media (max-width: 860px) {
+  .row {
+    grid-template-columns: 40px 1fr 36px;
+    gap: 8px 14px;
+    padding: 24px 4px;
+  }
+
+  .row p,
+  .row .tg {
+    grid-column: 2;
+  }
+
+  .row .ar {
+    grid-row: 1;
+    grid-column: 3;
+  }
+}
