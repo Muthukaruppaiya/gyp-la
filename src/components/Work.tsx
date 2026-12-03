@@ -1,9 +1,13 @@
 import { ArrowUpRight } from 'lucide-react'
-import type { CSSProperties } from 'react'
+import { useRef, type CSSProperties } from 'react'
 import { projects } from '../data/content'
 import { SiteWindow } from './SiteWindow'
+import { useGlide } from './useGlide'
 
 export function Work() {
+  const stack = useRef<HTMLDivElement>(null)
+  useGlide(stack)
+
   return (
     <section className="sec work-sec" id="work">
       <div className="wrap">
@@ -11,9 +15,10 @@ export function Work() {
           <h2>
             <span className="ink-in">Real businesses, built by us</span>
           </h2>
-          <p>Scroll inside a window to explore that site. Scroll outside it to move on.</p>
+          <p className="for-mouse">Scroll inside a window to explore that site. Scroll outside it to move on.</p>
+          <p className="for-touch">Keep scrolling to move through each site. Tap a card to open it.</p>
         </div>
-        <div className="stack-cards">
+        <div className="stack-cards" ref={stack}>
           {projects.map((p, i) => (
             <article
               key={p.title}

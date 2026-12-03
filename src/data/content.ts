@@ -88,6 +88,13 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    title: 'Siriz Interiors',
+    description: 'An interior design studio site with a room that builds itself as you scroll.',
+    type: 'Business website',
+    href: 'https://siriz.gypsycoders.in/',
+    image: '/images/work/siriz.webp',
+  },
+  {
     title: 'H2R Sports',
     description: 'Cricket bats shipped across India, paid by UPI or card.',
     type: 'Online shop',
@@ -122,6 +129,26 @@ export const projects: Project[] = [
     href: 'https://sri-mobiles.netlify.app/',
     image: '/images/work/mobiles.webp',
   },
+]
+
+/** Logos, each on its own brand background */
+export const brands = [
+  { name: 'Siriz Interiors', logo: '/images/brands/siriz.webp', width: 149, height: 45, background: '#1c130f' },
+  { name: 'H2R Sports', logo: '/images/brands/h2r.webp', width: 222, height: 58, background: '#fdffff' },
+  { name: 'Jagatha Organics', logo: '/images/brands/jagatha.webp', width: 154, height: 54, background: '#fbf4e6' },
+  { name: 'DocOnPlus', logo: '/images/brands/doconplus.webp', width: 90, height: 64, background: '#031d42' },
+  { name: 'Céleste Cakes', logo: '/images/brands/cakes.webp', width: 124, height: 44, background: '#911c3c' },
+  { name: 'Muthukaruppaiya Mobiles', logo: '/images/brands/mobiles.webp', width: 222, height: 50, background: '#f9fbfc' },
+]
+
+/**
+ * Paste each customer's real words into `quote` and their name into `person`.
+ * Cards without a quote show only on your own computer, never on the live site.
+ */
+export const reviews: { business: string; person: string; quote: string }[] = [
+  { business: 'H2R Sports', person: '', quote: '' },
+  { business: 'Jagatha Organics', person: '', quote: '' },
+  { business: 'Muthukaruppaiya Mobiles', person: '', quote: '' },
 ]
 
 export const steps = [

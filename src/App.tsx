@@ -1,3 +1,4 @@
+import { Brands } from './components/Brands'
 import { Contact } from './components/Contact'
 import { FAQ } from './components/FAQ'
 import { Footer } from './components/Footer'
@@ -7,6 +8,7 @@ import { Hero } from './components/Hero'
 import { Trek } from './components/Trek'
 import { Partner } from './components/Partner'
 import { Process } from './components/Process'
+import { Reviews } from './components/Reviews'
 import { Services } from './components/Services'
 import { WhatsApp } from './components/WhatsApp'
 import { Work } from './components/Work'
@@ -22,9 +24,11 @@ function App() {
       <main id="main">
         <Hero />
         <Work />
+        <Brands />
         <Services />
         <Process />
         <Partner />
+        <Reviews />
         <FAQ />
         <Contact />
       </main>

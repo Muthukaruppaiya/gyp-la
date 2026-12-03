@@ -626,6 +626,41 @@ h3 {
   background: rgb(255 255 255 / 0.84);
 }
 
+.for-touch {
+  display: none;
+}
+
+/* Touch screens: one scroll for everything. The page moves the pictures (useGlide). */
+@media (hover: none) and (pointer: coarse) {
+  .for-mouse,
+  .window-hint {
+    display: none;
+  }
+
+  .for-touch {
+    display: block;
+  }
+
+  .window-view {
+    overflow: hidden;
+    overscroll-behavior: auto;
+  }
+
+  .stack-cards {
+    row-gap: 60svh;
+  }
+
+  .services .stack-cards {
+    row-gap: 28svh;
+  }
+
+  /* Keeps the last card pinned while its picture moves */
+  .stack-cards::after {
+    content: '';
+    height: 1px;
+  }
+}
+
 /* Services: same stacking cards as Work. Ten of them, so they overlap more
    tightly and skip the blur, which would be slow in a stack this deep. */
 .service {
@@ -634,6 +669,73 @@ h3 {
   box-shadow: 0 -4px 12px rgb(16 26 56 / 0.07);
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
+}
+
+/* Brands */
+.brands h2 {
+  font-size: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+}
+
+.brands .panel {
+  padding-block: clamp(24px, 3vw, 40px);
+}
+
+.brands ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 22px;
+}
+
+.brands a {
+  display: grid;
+  place-items: center;
+  height: 92px;
+  padding: 14px;
+  border-radius: 18px;
+  box-shadow: 0 6px 18px rgb(16 26 56 / 0.14);
+}
+
+.brands a:hover {
+  box-shadow: 0 10px 26px rgb(16 26 56 / 0.28);
+}
+
+.brands img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 56px;
+  object-fit: contain;
+}
+
+/* Reviews */
+.reviews ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 20px;
+  margin-top: 28px;
+}
+
+.reviews figure {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  margin: 0;
+  padding: 26px;
+  border-radius: 22px;
+  background: rgb(255 255 255 / 0.1);
+}
+
+.reviews blockquote {
+  margin: 0 0 22px;
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+
+.reviews figcaption {
+  display: grid;
+  margin-top: auto;
+  color: var(--tint);
 }
 
 /* Process */
@@ -1064,6 +1166,14 @@ h3 {
 }
 
 @media (max-width: 1000px) {
+  .brands ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .brands li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
   .partner,
   .faq-grid,
   .contact-grid {
@@ -1155,6 +1265,11 @@ h3 {
   .project {
     position: static;
     height: 460px;
+  }
+
+  .stack-cards,
+  .services .stack-cards {
+    row-gap: 28px;
   }
 }
 

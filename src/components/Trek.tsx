@@ -27,6 +27,8 @@ export function Trek() {
     let raf = 0
     let shown = -1
     let move = 0
+    let face = 1
+    let facing = 1
     let last = performance.now()
     let view = { width: 1, height: 1 }
     let stops: [number, number][] = []
@@ -72,9 +74,15 @@ export function Trek() {
       shown = calm || shown < 0 ? goal : goal + (shown - goal) * Math.exp(-dt * 6)
       const walking = Math.min(1, (Math.abs(shown - before) / Math.max(dt, 0.001)) * 60)
       move += (walking - move) * Math.min(1, dt * 8)
+      // Turn to face the way they walk. At camp they always face the fire.
+      const speed = (shown - before) / Math.max(dt, 0.001)
+      if (calm || shown > 0.93 || speed > 0.002) facing = 1
+      else if (speed < -0.002) facing = -1
+      else if (move < 0.05 && shown < 0.001) facing = 1
+      face += Math.max(-dt * 8, Math.min(dt * 8, facing - face))
       const time = calm ? 0 : now / 1000
       drawBack(bx, view, shown, time)
-      drawFront(fx, view, shown, calm ? 1 : move, time)
+      drawFront(fx, view, shown, calm ? 1 : move, face, time)
     }
 
     const sizes = new ResizeObserver(resize)

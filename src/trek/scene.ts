@@ -341,6 +341,7 @@ export function drawFront(
   view: View,
   p: number,
   move: number,
+  face: number,
   time: number,
 ) {
   const a = load()
@@ -514,16 +515,18 @@ export function drawFront(
     const x = camX + offset
     ctx.save()
     ctx.translate(sx(x), sy(heightAt(x)))
-    ctx.scale(s, s)
+    // Walking back down they turn round, so everything along the ground is mirrored
+    const dir = face < 0 ? -1 : 1
+    ctx.scale(s * dir * Math.max(0.2, Math.abs(face)), s)
     drawHiker(ctx, {
-      x,
+      x: x * dir,
       kind,
       move: move * (1 - sit),
       sit,
       time,
       paint,
-      slope: slopeAt(x),
-      ground: (dx) => heightAt(x) - heightAt(x + dx),
+      slope: slopeAt(x) * dir,
+      ground: (dx) => heightAt(x) - heightAt(x + dx * dir),
     })
     ctx.restore()
   }

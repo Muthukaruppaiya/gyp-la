@@ -1,9 +1,13 @@
 import { ArrowUpRight } from 'lucide-react'
-import type { CSSProperties } from 'react'
+import { useRef, type CSSProperties } from 'react'
 import { services, whatsappLink } from '../data/content'
 import { SiteWindow } from './SiteWindow'
+import { useGlide } from './useGlide'
 
 export function Services() {
+  const stack = useRef<HTMLDivElement>(null)
+  useGlide(stack)
+
   return (
     <section className="sec services" id="services">
       <div className="wrap">
@@ -11,12 +15,16 @@ export function Services() {
           <h2>
             <span className="ink-in">Everything your business needs to go digital</span>
           </h2>
-          <p>
+          <p className="for-mouse">
             Scroll inside a window to see that service. The screens are samples; we shape yours
             around how you already work.
           </p>
+          <p className="for-touch">
+            Keep scrolling to see each service. The screens are samples; we shape yours around how
+            you already work.
+          </p>
         </div>
-        <div className="stack-cards">
+        <div className="stack-cards" ref={stack}>
           {services.map((s, i) => {
             const href = whatsappLink(`Hi Gypsy Coder! I'd like to ask about: ${s.title}.`)
             return (
