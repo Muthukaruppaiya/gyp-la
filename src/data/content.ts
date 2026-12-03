@@ -192,7 +192,7 @@ export const principles = [
   {
     id: 'ii',
     title: 'Price and date first',
-    description: 'A written quote in USD and a handover date before any code.',
+    description: 'A written quote in your own currency and a handover date before any code.',
   },
   {
     id: 'iii',

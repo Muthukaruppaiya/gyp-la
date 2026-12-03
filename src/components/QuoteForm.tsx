@@ -1,10 +1,6 @@
 import { useState, type FormEvent } from 'react'
+import { budgetBands, countries, currencyFor } from '../data/currency'
 import { services, whatsappLink } from '../data/content'
-
-const countries = [
-  'India', 'United States', 'United Kingdom', 'United Arab Emirates', 'Singapore', 'Australia', 'Canada', 'Germany', 'Other',
-]
-const budgets = ['Not sure yet', 'Under $1,000', '$1,000 to $3,000', '$3,000 to $8,000', '$8,000 to $20,000', '$20,000 or more']
 
 const desk = String(import.meta.env.VITE_DESK_API || '').replace(/\/$/, '')
 
@@ -35,7 +31,7 @@ async function sendMail(data: FormData, saved: boolean) {
       service: get('service'),
       budget: get('budget') || 'Not given',
       message: get('message') || 'No details given',
-      gypsy_desk: saved ? 'Saved in Follow-ups' : 'NOT saved. Please add this one by hand.',
+      gypsy_desk: saved ? 'Saved in Website leads' : 'NOT saved. Please add this one by hand.',
     })
     return res.ok
   } catch {
@@ -48,6 +44,7 @@ type State = { kind: 'idle' | 'sending' | 'sent' | 'failed'; text?: string; what
 /** Saves the enquiry in Gypsy Desk and emails it, with WhatsApp as the backup. `full` adds phone, country and budget. */
 export function QuoteForm({ full = false }: { full?: boolean }) {
   const [state, setState] = useState<State>({ kind: 'idle' })
+  const [country, setCountry] = useState('')
 
   const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -98,6 +95,7 @@ export function QuoteForm({ full = false }: { full?: boolean }) {
 
     if (saved || mailed) {
       form.reset()
+      setCountry('')
       setState({ kind: 'sent', text: 'Thank you! We got your message and will reply within one business day.' })
     } else {
       setState({ kind: 'failed', text: 'We could not send it just now.', whatsapp })
@@ -122,11 +120,11 @@ export function QuoteForm({ full = false }: { full?: boolean }) {
           </label>
           <label>
             Country
-            <select name="country" required defaultValue="">
+            <select name="country" required value={country} onChange={(e) => setCountry(e.target.value)}>
               <option value="" disabled>
                 Select country
               </option>
-              {countries.map((c) => (
+              {Object.keys(countries).map((c) => (
                 <option key={c}>{c}</option>
               ))}
             </select>
@@ -147,9 +145,11 @@ export function QuoteForm({ full = false }: { full?: boolean }) {
       </label>
       {full && (
         <label>
-          Budget (USD)
-          <select name="budget">
-            {budgets.map((b) => (
+          {country ? `Budget (${currencyFor(country)})` : 'Budget'}
+          {/* A new country means a new currency, so the choice starts again */}
+          <select key={country} name="budget" disabled={!country}>
+            {!country && <option>Select your country first</option>}
+            {budgetBands(country).map((b) => (
               <option key={b}>{b}</option>
             ))}
           </select>
