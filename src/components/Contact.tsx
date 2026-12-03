@@ -1,6 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import { contact } from '../data/content'
-import './Contact.css'
+import { contact, whatsappLink } from '../data/content'
 
 export function Contact() {
   const [ok, setOk] = useState('')
@@ -25,56 +24,62 @@ export function Contact() {
       .join('\n')
 
     window.open(
-      `https://wa.me/916383142368?text=${encodeURIComponent(text)}`,
+      whatsappLink(text),
       '_blank',
       'noopener,noreferrer',
     )
-    setOk('Opening WhatsApp with your brief…')
-    form.reset()
+    setOk('WhatsApp opens in a new tab. Press send there to finish.')
   }
 
   return (
-    <section className="sec" id="contact" style={{ paddingTop: 20 }}>
-      <div className="wrap">
-        <div className="big dk rv">
-          <div>
-            <span className="eyebrow">Start a project</span>
-            <h2>
-              Tell us what you need. <em className="g">Quote in 24 hours.</em>
-            </h2>
-            <p className="hours">{contact.hours}</p>
-            <p>
+    <section className="sec contact" id="contact">
+      <div className="wrap panel glass-dark contact-grid">
+        <div>
+          <h2>
+            <span className="ink-in">Tell us what you need. Get a quote in 24 hours.</span>
+          </h2>
+          <ul>
+            <li>
               <a href={`mailto:${contact.email}`}>{contact.email}</a>
-            </p>
-            <p>
+            </li>
+            <li>
               <a href={contact.phoneHref}>{contact.phone}</a>
-            </p>
-          </div>
-          <form className="form" onSubmit={onSubmit}>
-            <input name="name" required placeholder="Your name" aria-label="Your name" />
-            <input name="email" required type="email" placeholder="Email" aria-label="Email" />
-            <select name="service" aria-label="Service needed" defaultValue="Billing software">
+            </li>
+            <li>{contact.hours}</li>
+          </ul>
+        </div>
+        <form onSubmit={onSubmit}>
+          <label>
+            Your name
+            <input name="name" required autoComplete="name" />
+          </label>
+          <label>
+            Email
+            <input name="email" required type="email" autoComplete="email" />
+          </label>
+          <label>
+            What you need
+            <select name="service" defaultValue="Billing software">
               <option>Billing software</option>
+              <option>ERP software</option>
+              <option>CRM software</option>
+              <option>Custom software</option>
               <option>Online shop</option>
               <option>Website or landing page</option>
               <option>Mobile app</option>
               <option>Power BI or GPS</option>
               <option>Something else</option>
             </select>
-            <textarea
-              name="message"
-              rows={3}
-              placeholder="What are you building?"
-              aria-label="Message"
-            />
-            <button className="btn p" type="submit" style={{ justifyContent: 'center' }}>
-              Send my brief →
-            </button>
-            <div className="ok" role="status">
-              {ok}
-            </div>
-          </form>
-        </div>
+          </label>
+          <label>
+            Details (optional)
+            <textarea name="message" rows={4} />
+          </label>
+          <button className="btn btn-pink" type="submit">
+            Send on WhatsApp
+          </button>
+          <p role="status">{ok}</p>
+        </form>
       </div>
     </section>
   )

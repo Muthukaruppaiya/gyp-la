@@ -1,53 +1,50 @@
-import { useEffect, useRef } from 'react'
-import { services } from '../data/content'
-import { ServiceIconSvg } from './ServiceIcons'
-import './Services.css'
+import { ArrowUpRight } from 'lucide-react'
+import type { CSSProperties } from 'react'
+import { services, whatsappLink } from '../data/content'
+import { SiteWindow } from './SiteWindow'
 
 export function Services() {
-  const gridRef = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    const cards = gridRef.current?.querySelectorAll<HTMLElement>('.card')
-    if (!cards) return
-    const cleanups = Array.from(cards).map((card) => {
-      const onMove = (e: MouseEvent) => {
-        const r = card.getBoundingClientRect()
-        card.style.setProperty('--mx', `${e.clientX - r.left}px`)
-        card.style.setProperty('--my', `${e.clientY - r.top}px`)
-      }
-      card.addEventListener('mousemove', onMove)
-      return () => card.removeEventListener('mousemove', onMove)
-    })
-    return () => cleanups.forEach((fn) => fn())
-  }, [])
-
   return (
-    <section className="sec" id="services">
+    <section className="sec services" id="services">
       <div className="wrap">
-        <span className="eyebrow">Services</span>
-        <h2>
-          Everything your business needs to <em>go digital.</em>
-        </h2>
-        <p className="lead rv">
-          Pick a service, or tell us what you need and we will shape it around how you already work.
-        </p>
-        <div className="grid" ref={gridRef}>
-          {services.map((service) => (
-            <article key={service.title} className={`card ${service.span} rv`}>
-              <div className="ic">
-                <ServiceIconSvg name={service.icon} />
-              </div>
-              <h3>{service.title}</h3>
-              <p>{service.description}</p>
-              {service.tags ? (
-                <div className="tags">
-                  {service.tags.map((tag) => (
-                    <span key={tag}>{tag}</span>
-                  ))}
+        <div className="sec-head glass">
+          <h2>
+            <span className="ink-in">Everything your business needs to go digital</span>
+          </h2>
+          <p>
+            Scroll inside a window to see that service. The screens are samples; we shape yours
+            around how you already work.
+          </p>
+        </div>
+        <div className="stack-cards">
+          {services.map((s, i) => {
+            const href = whatsappLink(`Hi Gypsy Coder! I'd like to ask about: ${s.title}.`)
+            return (
+              <article key={s.title} className="project service" style={{ '--i': i } as CSSProperties}>
+                <div className="project-text">
+                  <h3>{s.title}</h3>
+                  <p>{s.description}</p>
+                  <a
+                    className="btn btn-ink project-link"
+                    aria-label={`Ask about this: ${s.title}, on WhatsApp`}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Ask<span className="btn-more">about this</span> <ArrowUpRight size={20} aria-hidden="true" />
+                  </a>
                 </div>
-              ) : null}
-            </article>
-          ))}
+                <SiteWindow
+                  bar="Sample screen"
+                  label={`${s.title} sample screen. Scroll to see more.`}
+                  href={href}
+                  linkLabel={`Ask about this: ${s.title}, on WhatsApp`}
+                  image={s.image}
+                  alt={`Sample: ${s.alt}`}
+                />
+              </article>
+            )
+          })}
         </div>
       </div>
     </section>

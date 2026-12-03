@@ -1,6 +1,5 @@
 import { useState, type FormEvent } from 'react'
 import { aiReplies, contact } from '../data/content'
-import './GypsyAI.css'
 
 type Msg = { role: 'b' | 'u'; text: string }
 
@@ -13,7 +12,7 @@ const starters = [
 
 function replyFor(input: string) {
   const q = input.toLowerCase()
-  if (/(build|service|shop|billing|app|website|dashboard|gps)/.test(q)) return aiReplies.services
+  if (/(build|service|shop|billing|erp|crm|custom|software|app|website|dashboard|gps)/.test(q)) return aiReplies.services
   if (/(price|cost|quote|budget|usd|fee)/.test(q)) return aiReplies.pricing
   if (/(abroad|outside|usa|uk|uae|singapore|australia|remote)/.test(q)) return aiReplies.abroad
   if (/(human|whatsapp|call|email|contact)/.test(q)) return aiReplies.human
@@ -56,6 +55,7 @@ export function GypsyAI() {
     <>
       <button
         className="cb"
+        aria-label="Gypsy AI chat"
         type="button"
         aria-expanded={open}
         aria-controls="cw"
@@ -68,7 +68,7 @@ export function GypsyAI() {
         }}
       >
         <img src="/images/logo.webp" alt="" />
-        Gypsy AI
+        <span>Gypsy AI</span>
       </button>
 
       <div className={`cw ${open ? 'open' : ''}`} id="cw" role="dialog" aria-label="Chat assistant">

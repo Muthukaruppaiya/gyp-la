@@ -8,25 +8,22 @@
       name="description"
       content="Gypsy Coder — custom software that ships on the date we agree. Billing systems, online shops, apps and dashboards for businesses in India and worldwide."
     />
-    <meta name="theme-color" content="#f7f4ec" />
+    <meta name="theme-color" content="#9cc3e6" />
+    <meta property="og:title" content="Gypsy Coder — Software that ships on the date we agree" />
+    <meta
+      property="og:description"
+      content="Billing systems, online shops, apps and dashboards. You get the price and the delivery date before any code."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://gypsycoder.in/" />
+    <meta property="og:image" content="https://gypsycoder.in/images/brand-art.webp" />
     <title>Gypsy Coder — Software that ships on the date we agree</title>
-    <script>
-      (function () {
-        try {
-          var saved = localStorage.getItem('gypsy-theme')
-          var theme =
-            saved === 'light' || saved === 'dark'
-              ? saved
-              : window.matchMedia('(prefers-color-scheme: dark)').matches
-                ? 'dark'
-                : 'light'
-          document.documentElement.setAttribute('data-theme', theme)
-          document.documentElement.style.colorScheme = theme
-          var meta = document.querySelector('meta[name="theme-color"]')
-          if (meta) meta.setAttribute('content', theme === 'dark' ? '#0a0a0d' : '#f7f4ec')
-        } catch (e) {}
-      })()
-    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..800&display=swap"
+    />
   </head>
   <body>
     <div id="root"></div>

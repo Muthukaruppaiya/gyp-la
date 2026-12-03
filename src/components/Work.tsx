@@ -1,61 +1,49 @@
-import { useEffect, useRef } from 'react'
+import { ArrowUpRight } from 'lucide-react'
+import type { CSSProperties } from 'react'
 import { projects } from '../data/content'
-import './Work.css'
+import { SiteWindow } from './SiteWindow'
 
 export function Work() {
-  const listRef = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    const rows = listRef.current?.querySelectorAll<HTMLElement>('.row')
-    if (!rows) return
-    const cleanups = Array.from(rows).map((row) => {
-      const onMove = (e: MouseEvent) => {
-        const r = row.getBoundingClientRect()
-        row.style.setProperty('--mx', `${e.clientX - r.left}px`)
-        row.style.setProperty('--my', `${e.clientY - r.top}px`)
-      }
-      row.addEventListener('mousemove', onMove)
-      return () => row.removeEventListener('mousemove', onMove)
-    })
-    return () => cleanups.forEach((fn) => fn())
-  }, [])
-
   return (
-    <section className="sec" id="work" style={{ paddingTop: 20 }}>
+    <section className="sec work-sec" id="work">
       <div className="wrap">
-        <span className="eyebrow">Selected work</span>
-        <h2>
-          Real businesses. <em>Live right now.</em>
-        </h2>
-        <p className="lead rv">Open any of these sites today. Each one was built and launched by us.</p>
-        <div className="rows" ref={listRef}>
-          {projects.map((project) => {
-            const body = (
-              <>
-                <span className="n">{project.id}</span>
-                <h3>{project.title}</h3>
-                <p>{project.description}</p>
-                <span className="tg">{project.type}</span>
-                <span className="ar">{project.href ? '↗' : '·'}</span>
-              </>
-            )
-
-            return project.href ? (
-              <a
-                key={project.id}
-                className="row rv"
-                href={project.href}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {body}
-              </a>
-            ) : (
-              <div key={project.id} className="row off rv">
-                {body}
+        <div className="sec-head glass">
+          <h2>
+            <span className="ink-in">Real businesses, built by us</span>
+          </h2>
+          <p>Scroll inside a window to explore that site. Scroll outside it to move on.</p>
+        </div>
+        <div className="stack-cards">
+          {projects.map((p, i) => (
+            <article
+              key={p.title}
+              className="project"
+              style={{ '--i': i } as CSSProperties}
+            >
+              <div className="project-text">
+                <span className="project-type">{p.type}</span>
+                <h3>{p.title}</h3>
+                <p>{p.description}</p>
+                <a
+                  className="btn btn-ink project-link"
+                  aria-label={`Open live site: ${p.title}`}
+                  href={p.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Open<span className="btn-more">live site</span> <ArrowUpRight size={20} aria-hidden="true" />
+                </a>
               </div>
-            )
-          })}
+              <SiteWindow
+                bar={p.href.replace('https://', '').replace('/', '')}
+                label={`${p.title} website preview. Scroll to see the page.`}
+                href={p.href}
+                linkLabel={`Open live site: ${p.title}`}
+                image={p.image}
+                alt={`The full ${p.title} home page`}
+              />
+            </article>
+          ))}
         </div>
       </div>
     </section>

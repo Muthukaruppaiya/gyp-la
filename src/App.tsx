@@ -1,32 +1,28 @@
 import { Contact } from './components/Contact'
-import { Effects } from './components/Effects'
 import { FAQ } from './components/FAQ'
 import { Footer } from './components/Footer'
 import { GypsyAI } from './components/GypsyAI'
 import { Header } from './components/Header'
 import { Hero } from './components/Hero'
+import { Trek } from './components/Trek'
 import { Partner } from './components/Partner'
 import { Process } from './components/Process'
 import { Services } from './components/Services'
-import { TrustBar } from './components/TrustBar'
 import { WhatsApp } from './components/WhatsApp'
 import { Work } from './components/Work'
-import { useMagneticButtons } from './hooks/useMagneticButtons'
-import { useReveal } from './hooks/useReveal'
 
 function App() {
-  useReveal()
-  useMagneticButtons()
-
   return (
     <>
-      <Effects />
+      <a className="skip" href="#main">
+        Skip to content
+      </a>
+      <Trek />
       <Header />
-      <main>
+      <main id="main">
         <Hero />
-        <TrustBar />
-        <Services />
         <Work />
+        <Services />
         <Process />
         <Partner />
         <FAQ />

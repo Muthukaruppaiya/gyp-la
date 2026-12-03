@@ -1,5 +1,4 @@
 import { contact } from '../data/content'
-import './WhatsApp.css'
 
 export function WhatsApp() {
   return (

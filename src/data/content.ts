@@ -1,163 +1,128 @@
 export const navLinks = [
-  { label: 'Services', href: '#services' },
   { label: 'Work', href: '#work' },
+  { label: 'Services', href: '#services' },
   { label: 'Process', href: '#process' },
   { label: 'FAQ', href: '#faq' },
 ] as const
 
-export const stats = [
-  { value: '8', label: 'live client projects' },
-  { value: '24h', label: 'to get your quote' },
-  { value: '100%', label: 'code and accounts yours' },
-] as const
-
-export const aboutStats = [
-  { value: '8', label: 'live client projects' },
-  { value: '24h', label: 'to get your quote' },
-  { value: '100%', label: 'source and accounts handed over' },
-  { value: 'USD', label: 'clear quotes before any code' },
-] as const
-
-export const clients = [
-  'H2R Sports',
-  'Jagatha Organics',
-  'Vasritha',
-  'MediCare Pharmacy',
-  'DocOnPlus',
-  'Céleste Cakes',
-  'MK Loan',
-  'Muthukaruppaiya Mobiles',
-] as const
-
-export type ServiceIcon =
-  | 'billing'
-  | 'shop'
-  | 'web'
-  | 'mobile'
-  | 'powerbi'
-  | 'gps'
-  | 'auto'
-
-export const services: {
-  title: string
-  description: string
-  tags?: string[]
-  span: 's2' | 's4'
-  icon: ServiceIcon
-}[] = [
+export const services: { title: string; description: string; image: string; alt: string }[] = [
   {
     title: 'Billing software',
     description:
       'GST invoices, paid and unpaid tracking, stock alerts and simple reports, built around how your shop already bills.',
-    tags: ['GST ready', 'Invoice print', 'Expiry tracking'],
-    span: 's4',
-    icon: 'billing',
+    image: '/images/services/billing.webp',
+    alt: 'Billing screen with an invoice, payment and stock alerts',
+  },
+  {
+    title: 'ERP software',
+    description:
+      'Purchase, stock, production, sales, accounts and staff in one system, so every department sees the same numbers.',
+    image: '/images/services/erp.webp',
+    alt: 'ERP dashboard with sales, production and purchase orders',
+  },
+  {
+    title: 'CRM software',
+    description:
+      'Keep every lead, call, quote and follow-up in one place, and see which deals are close to winning.',
+    image: '/images/services/crm.webp',
+    alt: 'CRM board with deals moving from new lead to won',
+  },
+  {
+    title: 'Custom software',
+    description:
+      'When ready-made software does not fit, we build screens, approvals and reports around your own way of working.',
+    image: '/images/services/custom.webp',
+    alt: 'Custom workshop software with job cards and approval steps',
   },
   {
     title: 'Online shops',
-    description: 'Cart, checkout, UPI and card payments, and order tracking.',
-    span: 's2',
-    icon: 'shop',
+    description:
+      'Cart, checkout, UPI and card payments, and order tracking.',
+    image: '/images/services/shop.webp',
+    alt: 'Online shop with products, a cart and order tracking',
   },
   {
     title: 'Websites',
-    description: 'Fast on a phone, found on Google, with a WhatsApp button.',
-    span: 's2',
-    icon: 'web',
+    description:
+      'Fast on a phone, found on Google, with a WhatsApp button.',
+    image: '/images/services/web.webp',
+    alt: 'Clinic website beside its Google search result',
   },
   {
     title: 'Mobile apps',
-    description: 'Android and iPhone apps with notifications and offline mode.',
-    span: 's2',
-    icon: 'mobile',
+    description:
+      'Android and iPhone apps with notifications and offline mode.',
+    image: '/images/services/mobile.webp',
+    alt: 'Three phone screens: deliveries, booking and notifications',
   },
   {
     title: 'Power BI',
-    description: 'Live dashboards from your sales, stock and billing data.',
-    span: 's2',
-    icon: 'powerbi',
+    description:
+      'Live dashboards from your sales, stock and billing data.',
+    image: '/images/services/powerbi.webp',
+    alt: 'Sales dashboard with charts by week, category and region',
   },
   {
     title: 'GPS tracking',
-    description: 'Live vehicle or staff location, route history and alerts.',
-    span: 's2',
-    icon: 'gps',
+    description:
+      'Live vehicle or staff location, route history and alerts.',
+    image: '/images/services/gps.webp',
+    alt: 'Live map with vehicles, a route and an alert',
   },
   {
     title: 'Automation, cloud and marketing',
     description:
       'Orders into Google Sheets, invoices by email, AWS hosting with backups, plus Google and Meta ads that bring in calls and WhatsApp leads.',
-    span: 's4',
-    icon: 'auto',
+    image: '/images/services/auto.webp',
+    alt: 'One order flowing into Google Sheets, email and WhatsApp',
   },
 ]
 
-export const projects = [
+export type Project = {
+  title: string
+  description: string
+  type: string
+  href: string
+  image: string
+}
+
+export const projects: Project[] = [
   {
-    id: '01',
     title: 'H2R Sports',
     description: 'Cricket bats shipped across India, paid by UPI or card.',
     type: 'Online shop',
     href: 'https://h2rsports.in/',
-    live: true,
+    image: '/images/work/h2r.webp',
   },
   {
-    id: '02',
     title: 'Jagatha Organics',
     description: 'Millet laddus and health mixes with order tracking.',
     type: 'Online shop',
     href: 'https://jagathaorganics.com/',
-    live: true,
+    image: '/images/work/jagatha.webp',
   },
   {
-    id: '03',
-    title: 'Vasritha',
-    description: 'Sarees, jewelry and handcrafted pieces in bronze and gold.',
-    type: 'Online shop',
-    href: 'https://vasritha.com/',
-    live: true,
-  },
-  {
-    id: '04',
     title: 'DocOnPlus',
     description: 'Browse specialists, pick a slot and confirm an appointment.',
     type: 'Booking platform',
     href: 'https://doconplus.netlify.app/',
-    live: true,
+    image: '/images/work/doconplus.webp',
   },
   {
-    id: '05',
-    title: 'MediCare Pharmacy POS',
-    description: 'Sales, purchases, stock alerts, GST reports and expiry tracking. Demo on request.',
-    type: 'Billing software',
-    href: null,
-    live: false,
-  },
-  {
-    id: '06',
     title: 'Céleste Cakes',
     description: 'Pick a category, add to cart and order a cake online.',
     type: 'Online shop',
     href: 'https://hometowncakeshop.netlify.app/',
-    live: true,
+    image: '/images/work/cakes.webp',
   },
   {
-    id: '07',
-    title: 'MK Loan',
-    description: 'Loan book, repayment views and clear money workflows. In progress.',
-    type: 'Finance',
-    href: 'https://mkloan.netlify.app/',
-    live: true,
-  },
-  {
-    id: '08',
     title: 'Muthukaruppaiya Mobiles',
     description: 'A repair shop page that shows up on Google, with WhatsApp.',
     type: 'Landing page',
     href: 'https://sri-mobiles.netlify.app/',
-    live: true,
+    image: '/images/work/mobiles.webp',
   },
-] as const
+]
 
 export const steps = [
   {
@@ -252,9 +217,12 @@ export const contact = {
   tagline: 'Code. Create. Freedom.',
 } as const
 
+export const whatsappLink = (text: string) =>
+  `https://wa.me/916383142368?text=${encodeURIComponent(text)}`
+
 export const aiReplies: Record<string, string> = {
   services:
-    'We build billing software, online shops, websites, mobile apps, Power BI dashboards, GPS tracking, and automation/cloud/marketing setups.',
+    'We build billing, ERP, CRM and custom software, online shops, websites, mobile apps, Power BI dashboards, GPS tracking, and automation/cloud/marketing setups.',
   pricing:
     'You get a written USD quote and a delivery date before any code. Most quotes arrive within one business day.',
   abroad:
