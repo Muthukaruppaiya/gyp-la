@@ -1,0 +1,26 @@
+{
+  "name": "Gypsy Coder",
+  "short_name": "Gypsy Coder",
+  "description": "Billing software, websites, apps, and digital solutions from Coimbatore.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#9cc3e6",
+  "theme_color": "#9cc3e6",
+  "icons": [
+    {
+      "src": "/google-favicon.png?v=20261113b",
+      "sizes": "48x48",
+      "type": "image/png"
+    },
+    {
+      "src": "/brand/icon-192.png?v=20261113b",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/brand/icon-512.png?v=20261113b",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
