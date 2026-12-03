@@ -22,6 +22,9 @@ export function Partner() {
             ))}
           </dl>
           <p className="stack">We work with {stack.join(', ')}.</p>
+          <a className="btn btn-dark" href="/about/">
+            More about us
+          </a>
         </div>
       </div>
     </section>

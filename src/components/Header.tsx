@@ -2,7 +2,7 @@ import { Menu, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { navLinks } from '../data/content'
 
-export function Header() {
+export function Header({ page }: { page: string }) {
   const [open, setOpen] = useState(false)
   const close = () => setOpen(false)
 
@@ -16,17 +16,22 @@ export function Header() {
   return (
     <header className="site-header">
       <div className="wrap header-row glass">
-        <a href="#top" className="brand" onClick={close}>
+        <a href="/#top" className="brand" onClick={close}>
           <img src="/images/logo.webp" alt="" width={44} height={44} />
           Gypsy Coder
         </a>
         <nav id="site-nav" className={open ? 'site-nav is-open' : 'site-nav'} aria-label="Primary">
           {navLinks.map((link) => (
-            <a key={link.href} href={link.href} onClick={close}>
+            <a
+              key={link.href}
+              href={link.href}
+              onClick={close}
+              aria-current={link.href === `/${page}/` ? 'page' : undefined}
+            >
               {link.label}
             </a>
           ))}
-          <a href="#contact" className="btn btn-dark" onClick={close}>
+          <a href="/contact/" className="btn btn-dark" onClick={close}>
             Get a free quote
           </a>
         </nav>

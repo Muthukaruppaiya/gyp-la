@@ -26,7 +26,7 @@ export function Footer() {
             <ul>
               {services.map((s) => (
                 <li key={s.title}>
-                  <a href="#services">{s.title}</a>
+                  <a href="/#services">{s.title}</a>
                 </li>
               ))}
             </ul>
@@ -40,12 +40,6 @@ export function Footer() {
                   <a href={link.href}>{link.label}</a>
                 </li>
               ))}
-              <li>
-                <a href="#about">About us</a>
-              </li>
-              <li>
-                <a href="#contact">Contact</a>
-              </li>
             </ul>
           </nav>
 

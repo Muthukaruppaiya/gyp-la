@@ -1,8 +1,10 @@
 export const navLinks = [
-  { label: 'Work', href: '#work' },
-  { label: 'Services', href: '#services' },
-  { label: 'Process', href: '#process' },
-  { label: 'FAQ', href: '#faq' },
+  { label: 'Work', href: '/#work' },
+  { label: 'Services', href: '/#services' },
+  { label: 'Process', href: '/#process' },
+  { label: 'FAQ', href: '/#faq' },
+  { label: 'About', href: '/about/' },
+  { label: 'Contact', href: '/contact/' },
 ] as const
 
 export const services: { title: string; description: string; image: string; alt: string }[] = [
@@ -148,6 +150,7 @@ export const brands = [
 export const reviews: { business: string; person: string; quote: string }[] = [
   { business: 'H2R Sports', person: '', quote: '' },
   { business: 'Jagatha Organics', person: '', quote: '' },
+  { business: 'Siriz Interiors', person: '', quote: '' },
   { business: 'Muthukaruppaiya Mobiles', person: '', quote: '' },
 ]
 
@@ -246,15 +249,3 @@ export const contact = {
 
 export const whatsappLink = (text: string) =>
   `https://wa.me/916383142368?text=${encodeURIComponent(text)}`
-
-export const aiReplies: Record<string, string> = {
-  services:
-    'We build billing, ERP, CRM and custom software, online shops, websites, mobile apps, Power BI dashboards, GPS tracking, and automation/cloud/marketing setups.',
-  pricing:
-    'You get a written USD quote and a delivery date before any code. Most quotes arrive within one business day.',
-  abroad:
-    'Yes — we work remotely with clients in the USA, UK, UAE, Singapore and Australia, with calls around IST.',
-  human: 'Happy to connect. WhatsApp +91 63831 42368 or email sivamkaruppaiya15@gmail.com.',
-  default:
-    'I can help with our services, pricing, timelines and how to start. For anything specific, message us on WhatsApp at +91 63831 42368.',
-}

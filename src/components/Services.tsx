@@ -1,13 +1,9 @@
 import { ArrowUpRight } from 'lucide-react'
-import { useRef, type CSSProperties } from 'react'
+import type { CSSProperties } from 'react'
 import { services, whatsappLink } from '../data/content'
 import { SiteWindow } from './SiteWindow'
-import { useGlide } from './useGlide'
 
 export function Services() {
-  const stack = useRef<HTMLDivElement>(null)
-  useGlide(stack)
-
   return (
     <section className="sec services" id="services">
       <div className="wrap">
@@ -20,11 +16,11 @@ export function Services() {
             around how you already work.
           </p>
           <p className="for-touch">
-            Keep scrolling to see each service. The screens are samples; we shape yours around how
-            you already work.
+            Double tap or hold a picture to scroll inside it. The screens are samples; we shape
+            yours around how you already work.
           </p>
         </div>
-        <div className="stack-cards" ref={stack}>
+        <div className="stack-cards">
           {services.map((s, i) => {
             const href = whatsappLink(`Hi Gypsy Coder! I'd like to ask about: ${s.title}.`)
             return (
